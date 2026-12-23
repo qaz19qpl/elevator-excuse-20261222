@@ -4,7 +4,7 @@ import { chmodSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const line =
-  'I stopped between 4 and 5 because the guy on 5 rides me one floor, leans his whole back on my alarm button, and called me "basically stairs with doors".';
+  'I stopped between 4 and 5: the guy on 5 rides me one floor daily, naps against my alarm button, and called me "stairs with doors and delusions of grandeur".';
 
 function fail(message: string): never {
   console.error(`entry check failed: ${message}`);
