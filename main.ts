@@ -24,8 +24,15 @@ if (line.startsWith('"') || line.endsWith('"') || line.startsWith("'") || line.e
 if (line !== line.trim()) {
   fail("entry must not have leading or trailing whitespace");
 }
+if (/ {2,}/.test(line)) {
+  fail("entry must not contain consecutive spaces");
+}
+if (/[\u0000-\u001f\u007f]/.test(line)) {
+  fail("entry must not contain control characters");
+}
 
-const outputDir = process.env.OUTPUT_DIR ?? "/output";
+const outputDir =
+  process.env.MAKEFUN_OUTPUT_DIR ?? process.env.OUTPUT_DIR ?? "/output";
 mkdirSync(outputDir, { recursive: true });
 const outputPath = join(outputDir, "entry.txt");
 const expected = line + "\n";
